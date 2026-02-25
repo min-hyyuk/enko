@@ -1,0 +1,33 @@
+{
+  "name": "screen-translator",
+  "version": "1.0.0",
+  "description": "Screen Translator - 화면 번역기",
+  "main": "main.js",
+  "scripts": {
+    "start": "node start.js",
+    "setup": "node setup-tessdata.js",
+    "build": "electron-builder --win"
+  },
+  "dependencies": {
+    "google-translate-api-x": "^10.7.1",
+    "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.enko.screen-translator",
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "lib/**/*",
+      "assets/**/*"
+    ]
+  }
+}

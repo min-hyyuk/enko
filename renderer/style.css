@@ -1,0 +1,357 @@
+/* ── 기본 리셋 ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  background: transparent;
+  overflow: hidden;
+  font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+  color: #e0e0e0;
+  height: 100%;
+  font-size: 13px;
+}
+
+/* ── 앱 컨테이너 ── */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 2px solid rgba(0, 120, 215, 0.7);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ── 타이틀바 ── */
+.title-bar {
+  height: 36px;
+  min-height: 36px;
+  background: rgba(25, 25, 25, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.title-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-icon {
+  color: #0078d7;
+  font-size: 16px;
+}
+
+.app-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ccc;
+}
+
+.title-bar-right {
+  display: flex;
+  gap: 2px;
+  -webkit-app-region: no-drag;
+}
+
+.title-btn {
+  width: 36px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: #aaa;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.title-btn-close:hover {
+  background: #e81123;
+  color: #fff;
+}
+
+/* ── 돋보기 영역 (투명) ── */
+.magnifier-area {
+  flex: 1;
+  min-height: 100px;
+  background: transparent;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.magnifier-hint {
+  color: rgba(0, 120, 215, 0.6);
+  font-size: 14px;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+.magnifier-hint.hidden {
+  display: none;
+}
+
+/* ── 컨트롤 바 ── */
+.controls-bar {
+  background: rgba(25, 25, 25, 0.95);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lang-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lang-group label {
+  font-size: 12px;
+  color: #999;
+}
+
+.lang-group select {
+  background: #2a2a2a;
+  color: #ddd;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+}
+
+.lang-group select:focus {
+  border-color: #0078d7;
+}
+
+.arrow {
+  color: #666;
+  font-size: 16px;
+}
+
+/* 자동 감지 버튼 */
+.btn-auto {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #2a2a2a;
+  color: #ddd;
+  border: 1px solid #444;
+  border-radius: 14px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-auto:hover {
+  border-color: #0078d7;
+}
+
+.btn-auto.active {
+  background: rgba(0, 120, 215, 0.2);
+  border-color: #0078d7;
+  color: #fff;
+}
+
+.auto-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #666;
+  transition: background 0.2s;
+}
+
+.btn-auto.active .auto-dot {
+  background: #00d26a;
+  box-shadow: 0 0 6px #00d26a;
+}
+
+/* 캡처 버튼 */
+.btn-capture {
+  background: #0078d7;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-capture:hover {
+  background: #1a8ae8;
+}
+
+.btn-capture:active {
+  background: #005a9e;
+}
+
+.btn-capture:disabled {
+  background: #555;
+  cursor: not-allowed;
+}
+
+/* 상태 텍스트 */
+.status {
+  font-size: 11px;
+  color: #888;
+  margin-left: auto;
+}
+
+.status.processing {
+  color: #0078d7;
+}
+
+.status.done {
+  color: #00d26a;
+}
+
+.status.error {
+  color: #e81123;
+}
+
+/* ── 번역 결과 영역 ── */
+.result-area {
+  background: rgba(25, 25, 25, 0.95);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  max-height: 220px;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #888;
+}
+
+.detected-lang {
+  font-size: 11px;
+  color: #0078d7;
+}
+
+.result-content {
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 10px;
+  min-height: 50px;
+  max-height: 130px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #f0f0f0;
+  word-break: break-word;
+}
+
+.result-placeholder {
+  color: #555;
+  font-style: italic;
+}
+
+.result-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.result-content::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+
+.result-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.original-text-toggle {
+  flex: 1;
+}
+
+.btn-small {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.btn-small:hover {
+  color: #aaa;
+}
+
+.original-text {
+  font-size: 11px;
+  color: #777;
+  margin-top: 4px;
+  max-height: 60px;
+  overflow-y: auto;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.btn-copy {
+  background: #2a2a2a;
+  color: #ddd;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 3px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-copy:hover {
+  border-color: #0078d7;
+  color: #fff;
+}
+
+/* ── 로딩 스피너 ── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #555;
+  border-top-color: #0078d7;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+  margin-right: 4px;
+}

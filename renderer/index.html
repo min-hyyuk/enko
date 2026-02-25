@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:; connect-src *; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; img-src 'self' data: blob:;">
+  <title>Screen Translator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- 타이틀바 -->
+    <div class="title-bar">
+      <div class="title-bar-left">
+        <span class="app-icon">&#9670;</span>
+        <span class="app-title">Screen Translator</span>
+      </div>
+      <div class="title-bar-right">
+        <button class="title-btn" id="btn-minimize" title="최소화">&#x2500;</button>
+        <button class="title-btn" id="btn-maximize" title="최대화">&#x25A1;</button>
+        <button class="title-btn title-btn-close" id="btn-close" title="닫기">&#x2715;</button>
+      </div>
+    </div>
+
+    <!-- 돋보기 영역 (투명) -->
+    <div class="magnifier-area" id="magnifier-area">
+      <div class="magnifier-hint" id="magnifier-hint">
+        번역할 영역 위에 이 창을 배치하세요
+      </div>
+    </div>
+
+    <!-- 컨트롤 바 -->
+    <div class="controls-bar">
+      <div class="controls-row">
+        <div class="lang-group">
+          <label>원본:</label>
+          <select id="source-lang">
+            <option value="auto" selected>자동감지</option>
+            <option value="eng">English</option>
+            <option value="rus">Русский</option>
+            <option value="chi_sim">中文</option>
+            <option value="jpn">日本語</option>
+            <option value="deu">Deutsch</option>
+            <option value="fra">Français</option>
+          </select>
+        </div>
+        <span class="arrow">&#x2192;</span>
+        <div class="lang-group">
+          <label>번역:</label>
+          <select id="target-lang">
+            <option value="ko" selected>한국어</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh-CN">中文</option>
+          </select>
+        </div>
+      </div>
+      <div class="controls-row">
+        <button class="btn-auto" id="btn-auto">
+          <span class="auto-dot" id="auto-dot"></span>
+          <span id="auto-label">자동 감지 OFF</span>
+        </button>
+        <button class="btn-capture" id="btn-capture" title="수동 캡처 번역 (Ctrl+Shift+T)">
+          &#128247; 캡처 번역
+        </button>
+        <span class="status" id="status-text">대기중</span>
+      </div>
+    </div>
+
+    <!-- 번역 결과 영역 -->
+    <div class="result-area">
+      <div class="result-header">
+        <span>번역 결과</span>
+        <span class="detected-lang" id="detected-lang"></span>
+      </div>
+      <div class="result-content" id="result-content">
+        <span class="result-placeholder">여기에 번역 결과가 표시됩니다</span>
+      </div>
+      <div class="result-footer">
+        <div class="original-text-toggle">
+          <button class="btn-small" id="btn-toggle-original">원문 보기</button>
+          <div class="original-text" id="original-text" style="display:none;"></div>
+        </div>
+        <button class="btn-copy" id="btn-copy" title="번역 결과 복사">&#128203; 복사</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
