@@ -18,16 +18,26 @@
   },
   "build": {
     "appId": "com.enko.screen-translator",
+    "productName": "Screen Translator",
     "win": {
-      "target": "nsis",
-      "icon": "assets/icon.png"
+      "target": "dir",
+      "signAndEditExecutable": false
     },
     "files": [
       "main.js",
       "preload.js",
-      "renderer/**/*",
-      "lib/**/*",
-      "assets/**/*"
+      "renderer"
+    ],
+    "extraResources": [
+      {
+        "from": "tessdata",
+        "to": "tessdata",
+        "filter": ["*.traineddata"]
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/tesseract.js/**/*",
+      "node_modules/tesseract.js-core/**/*"
     ]
   }
 }

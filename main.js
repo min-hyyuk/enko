@@ -1,10 +1,26 @@
-const { app, BrowserWindow, desktopCapturer, ipcMain, screen, globalShortcut } = require('electron');
+const { app, BrowserWindow, desktopCapturer, ipcMain, screen, globalShortcut, dialog } = require('electron');
 const path = require('path');
+const fs = require('fs');
 const Tesseract = require('tesseract.js');
+
+// 패키징 모드에서 에러 로그를 파일로 저장
+const logFile = path.join(app.getPath('userData'), 'debug.log');
+function logToFile(msg) {
+  const line = `[${new Date().toISOString()}] ${msg}\n`;
+  try { fs.appendFileSync(logFile, line); } catch (e) {}
+}
+process.on('uncaughtException', (err) => {
+  logToFile(`UNCAUGHT: ${err.stack || err}`);
+  dialog.showErrorBox('Error', err.message);
+});
+process.on('unhandledRejection', (reason) => {
+  logToFile(`UNHANDLED: ${reason}`);
+});
 
 // Windows에서 투명 창이 렌더링되려면 하드웨어 가속 비활성화 필요
 app.disableHardwareAcceleration();
 app.commandLine.appendSwitch('enable-transparent-visuals');
+app.commandLine.appendSwitch('disable-gpu');
 
 let mainWindow;
 let ocrWorker = null;
@@ -17,9 +33,14 @@ async function initOCRWorker(lang) {
     await ocrWorker.terminate();
   }
   console.log(`OCR 워커 초기화: ${lang}`);
-  const langPath = path.join(__dirname, 'tessdata');
+  // 패키징 후: process.resourcesPath/tessdata, 개발 모드: __dirname/tessdata
+  const tessdataPath = app.isPackaged
+    ? path.join(process.resourcesPath, 'tessdata')
+    : path.join(__dirname, 'tessdata');
   ocrWorker = await Tesseract.createWorker(lang, 1, {
-    langPath: langPath,
+    langPath: tessdataPath,
+    cachePath: tessdataPath,
+    gzip: false,
     logger: (m) => {
       if (m.status && mainWindow) {
         mainWindow.webContents.send('ocr-progress', {
@@ -45,6 +66,8 @@ function createWindow() {
     resizable: true,
     skipTaskbar: false,
     hasShadow: false,
+    show: false,
+    backgroundColor: '#00000000',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -52,11 +75,20 @@ function createWindow() {
     }
   });
 
-  // 참고: setContentProtection(true)는 캡처에서 창을 제외하지만
-  // 일부 시스템에서 창이 안 보일 수 있어 비활성화
-  // mainWindow.setContentProtection(true);
+  mainWindow.once('ready-to-show', () => {
+    logToFile('ready-to-show fired');
+    mainWindow.show();
+  });
 
-  mainWindow.loadFile('renderer/index.html');
+  mainWindow.webContents.on('did-fail-load', (event, code, desc) => {
+    logToFile(`did-fail-load: ${code} ${desc}`);
+  });
+
+  mainWindow.loadFile('renderer/index.html').then(() => {
+    logToFile('loadFile success');
+  }).catch((err) => {
+    logToFile(`loadFile error: ${err}`);
+  });
 
   // 개발 모드: 렌더러 콘솔 로그를 메인 프로세스로 전달
   mainWindow.webContents.on('console-message', (event, level, message, line, sourceId) => {
@@ -207,7 +239,11 @@ ipcMain.on('window-close', () => {
 
 // ── 앱 생명주기 ──
 app.whenReady().then(() => {
-  createWindow();
+  logToFile(`app ready, isPackaged=${app.isPackaged}, __dirname=${__dirname}`);
+  // Windows에서 enable-transparent-visuals 초기화에 딜레이 필요
+  setTimeout(() => {
+    createWindow();
+  }, 500);
 
   globalShortcut.register('CommandOrControl+Shift+T', () => {
     if (mainWindow) {
